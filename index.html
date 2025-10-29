@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="hr" class="dark">
+<head>
+    <title>PsyBook AI - Cyber Dashboard v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0F172A;
+            color: #E2E8F0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .font-tech {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #94A3B8;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-link:hover {
+            background-color: #1E293B;
+            color: #E2E8F0;
+        }
+
+        .sidebar-link.active {
+            background-color: #1E293B;
+            color: #3B82F6;
+            font-weight: 600;
+            border-left-color: #3B82F6;
+        }
+
+        .sidebar-link svg {
+            margin-right: 12px;
+        }
+
+        #chat-window {
+            height: 400px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-message {
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        .chat-message.user {
+            background-color: #3B82F6;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot {
+            background-color: #334155;
+            color: #E2E8F0;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.bot .typing-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #94A3B8;
+            animation: typing 1s infinite ease-in-out;
+            margin: 0 2px;
+        }
+
+        .chat-message.bot .typing-indicator:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .chat-message.bot .typing-indicator:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        #chat-input {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        #chat-input:focus {
+            outline: none;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #3B82F6;
+            color: white;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563EB;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #334155;
+            color: #E2E8F0;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .test-card-cyber {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .test-card-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.15), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .test-card-cyber:hover {
+            transform: translateY(-4px);
+            border-color: #3B82F6;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .test-card-cyber:hover::before {
+            opacity: 1;
+        }
+
+        .test-container-cyber {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .radio-checked + label {
+            border-color: #3B82F6;
+            background-color: #1d4ed8;
+            color: white;
+        }
+
+        .radio-label-cyber {
+            border: 2px solid #334155;
+            background-color: #334155;
+            color: #E2E8F0;
+            transition: all 0.2s ease;
+        }
+
+        .radio-label-cyber:hover {
+            background-color: #475569;
+            border-color: #475569;
+        }
+
+        #progress-bar-bg {
+            background-color: #334155;
+        }
+
+        #breath-circle {
+            width: 200px;
+            height: 200px;
+            background-color: #3B82F6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
+            animation: breathe 10s infinite ease-in-out;
+        }
+
+        #breath-container.paused #breath-circle {
+            animation-play-state: paused;
+        }
+
+        @keyframes breathe {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+            40% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+        }
+
+        .pmc-psybook {
+            background: radial-gradient(900px 500px at 10% -10%, rgba(79, 70, 229, .14), transparent 55%),
+                        radial-gradient(800px 460px at 110% 10%, rgba(79, 70, 229, .10), transparent 55%),
+                        var(--brand-dark);
+            color: var(--brand-ink);
+            font-family: 'Montserrat', sans-serif;
+            padding: 28px 0 36px;
+            border-radius: 12px;
+        }
+
+        .pmc-wrap {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .pmc-hdr {
+            text-align: center;
+            margin: 8px 0 22px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-size: clamp(20px, 2.4vw, 28px);
+            position: relative;
+            display: inline-block;
+        }
+
+        .pmc-hdr::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 64%;
+            margin: 10px auto 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--brand-accent), transparent);
+            filter: drop-shadow(0 0 10px rgba(79, 70, 229, .55));
+            animation: pmcPulse 3.8s ease-in-out infinite;
+        }
+
+        @keyframes pmcPulse {
+            0%,
+            100% {
+                opacity: .65;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-2px);
+            }
+        }
+
+        .pmc-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .pmc-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)) , var(--card-bg);
+            border: 1px solid var(--card-bd);
+            border-radius: var(--r);
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            min-height: 104px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            isolation: isolate;
+            transition: transform .25s cubic-bezier(.22, .61, .36, 1),
+                        border-color .25s ease,
+                        box-shadow .25s ease,
+                        background .25s ease;
+        }
+
+        .pmc-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            border-radius: calc(var(--r) + 6px);
+            background: radial-gradient(120% 120% at 20% -10%, rgba(79, 70, 229, .22), transparent 55%);
+            opacity: .0;
+            transition: opacity .25s ease;
+        }
+
+        .pmc-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(79, 70, 229, .6);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, .45), 0 0 52px rgba(79, 70, 229, .25);
+            background: linear-gradient(180deg, rgba(79, 70, 229, 0.08), rgba(79, 70, 229, 0.04)) , var(--card-bg);
+        }
+
+        .pmc-card:hover::before {
+            opacity: 1;
+        }
+
+        .pmc-em {
+            font-size: 22px;
+            line-height: 1;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px rgba(79, 70, 229, .45));
+        }
+
+        .pmc-txt {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .pmc-cap {
+            font-weight: 800;
+            letter-spacing: .2px;
+            font-size: 16.5px;
+            color: #fff;
+        }
+
+        .pmc-desc {
+            font-size: 14px;
+            color: var(--brand-mid);
+            line-height: 1.45;
+            transition: color .25s ease;
+        }
+
+        .pmc-card:hover .pmc-desc {
+            color: #C7CCDA;
+        }
+
+        .pmc-footer {
+            text-align: center;
+            margin-top: 22px;
+            color: var(--brand-mid);
+            font-size: 13px;
+        }
+
+        .pmc-category-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3B82F6;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .pmc-category-header::before,
+        .pmc-category-header::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.5), transparent);
+        }
+
+        .pmc-category-header::before {
+            left: 0;
+        }
+
+        .pmc-category-header::after {
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .psybook-hero {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            padding: 2.5rem 0 1.5rem;
+            perspective: 1200px;
+        }
+
+        .psybook-hero::before {
+            content: "";
+            position: absolute;
+            inset: auto 0 -40px;
+            height: 140px;
+            margin: 0 auto;
+            max-width: 420px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
+            filter: blur(18px);
+            opacity: 0.75;
+            transition: opacity 0.45s ease;
+        }
+
+        .psybook-hero-frame {
+            position: relative;
+            padding: 18px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.85));
+            box-shadow: 0 24px 45px rgba(15, 23, 42, 0.55), 0 0 28px rgba(59, 130, 246, 0.4);
+            transform: rotateX(10deg) rotateY(-12deg) translateY(0) scale(0.96);
+            transform-style: preserve-3d;
+            transition: transform 0.45s ease, box-shadow 0.45s ease, filter 0.45s ease;
+        }
+
+        .psybook-hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 32px;
+            background: linear-gradient(120deg, rgba(59, 130, 246, 0.65), rgba(129, 140, 248, 0.35), rgba(56, 189, 248, 0.65));
+            opacity: 0.55;
+            filter: blur(18px);
+            transform: translateZ(-90px);
+            pointer-events: none;
+            animation: heroPulse 6s ease-in-out infinite;
+        }
+
+        .psybook-hero-frame::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.15), transparent 55%);
+            opacity: 0.35;
+            filter: blur(0.5px);
+            transform: translateZ(-65px);
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+
+        .psybook-hero img {
+            display: block;
+            width: clamp(260px, 70vw, 520px);
+            border-radius: 20px;
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.65), 0 0 20px rgba(59, 130, 246, 0.45);
+            transform: translateZ(55px);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        .psybook-hero:hover::before {
+            opacity: 1;
+        }
+
+        .psybook-hero:hover .psybook-hero-frame {
+            transform: rotateX(0deg) rotateY(0deg) translateY(-6px) scale(1);
+            box-shadow: 0 32px 65px rgba(15, 23, 42, 0.6), 0 0 40px rgba(59, 130, 246, 0.55);
+            filter: saturate(1.15);
+        }
+
+        .psybook-hero:hover .psybook-hero-frame::before {
+            opacity: 0.8;
+        }
+
+        .psybook-hero:hover img {
+            transform: translateZ(80px);
+            box-shadow: 0 28px 55px rgba(15, 23, 42, 0.7), 0 0 46px rgba(59, 130, 246, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .psybook-hero {
+                padding-top: 1.5rem;
+            }
+
+            .psybook-hero img {
+                transform: translateZ(42px);
+            }
+
+            .psybook-hero-frame {
+                transform: rotateX(6deg) rotateY(-6deg) scale(0.98);
+            }
+        }
+
+        @keyframes heroPulse {
+            0%, 100% {
+                opacity: 0.55;
+                filter: blur(18px);
+            }
+            50% {
+                opacity: 0.8;
+                filter: blur(12px);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="flex">
+        <nav class="w-64 min-h-screen bg-slate-900 border-r border-slate-700 p-4 sticky top-0 h-screen">
+            <div class="flex items-center justify-center mb-8 pt-4">
+                <svg width="100%" height="auto" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-32 h-auto">
+                    <path d="M60 10C35.147 10 15 30.147 15 55V85C15 99.359 26.641 111 41 111H79C93.359 111 105 99.359 105 85V55C105 30.147 84.853 10 60 10Z" fill="url(#brainGradient)" stroke="#3B82F6" stroke-width="2"/>
+                    <path d="M60 20C40.67 20 25 35.67 25 55C25 74.33 40.67 90 60 90C79.33 90 95 74.33 95 55C95 35.67 79.33 20 60 20Z" fill="url(#brainInnerGradient)" stroke="#3B82F6" stroke-width="1.5" opacity="0.8"/>
+                    <circle cx="60" cy="55" r="5" fill="#A855F7" opacity="0.9"/>
+                    <line x1="60" y1="55" x2="45" y2="40" stroke="#A855F7" stroke-width="1" opacity="0.7"/>
+                    <line x1="60" y1="55" x2="75" y2="70" stroke="#A855F7" stroke-width="1" opacity="0.7"/>
+                    <line x1="60" y1="55" x2="60" y2="75" stroke="#A855F7" stroke-width="1" opacity="0.7"/>
+                    <circle cx="45" cy="40" r="3" fill="#A855F7" opacity="0.8"/>
+                    <circle cx="75" cy="70" r="3" fill="#A855F7" opacity="0.8"/>
+                    <circle cx="60" cy="75" r="3" fill="#A855F7" opacity="0.8"/>
+                    <text x="60" y="105" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="16" fill="white" font-weight="700">
+                        <tspan fill="#3B82F6">Psy</tspan>Book AI
+                    </text>
+                    <defs>
+                        <linearGradient id="brainGradient" x1="60" y1="10" x2="60" y2="111" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1E293B"/>
+                            <stop offset="1" stop-color="#0F172A"/>
+                        </linearGradient>
+                        <radialGradient id="brainInnerGradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 55) rotate(90) scale(35 40)">
+                            <stop stop-color="#334155" stop-opacity="0.8"/>
+                            <stop offset="1" stop-color="#1E293B" stop-opacity="0.2"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" class="sidebar-link active" data-tab="dashboard">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m-5.5-3H6.25m0 0l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25l1.5 1.5L12 9.75M15 11.25l1.5 1.5L18 9.75m-7.5 0h7.5" /></svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link" data-tab="ai-chat">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-7.5 0h7.5M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 3.75h.008v.008h-.008V15.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 3.75h.008v.008h-.008V19.5Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
+                        AI Asistent
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link" data-tab="scanners">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+                        Kognitivni Skeneri
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link" data-tab="tools">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>
+                        Self-Help Alati
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link" data-tab="library">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" /></svg>
+                        Biblioteka
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-auto pt-8 border-t border-slate-700 absolute bottom-4 w-56">
+                <p class="text-xs text-slate-500">
+                    <strong>Upozorenje:</strong> Alati su informativni i nisu zamjena za stručnu dijagnozu.
+                </p>
+            </div>
+        </nav>
+        <main class="flex-1 p-6 md:p-10">
+            <div id="dashboard" class="tab-content space-y-8">
+                <h1 class="text-3xl font-bold text-white">Dobrodošao natrag, Luka.</h1>
+                <p class="text-lg text-slate-300">Vaš PsyBook AI sustav je operativan. Odaberite alat za početak.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="test-card-cyber" onclick="switchTab('ai-chat')">
+                        <h3 class="text-xl font-semibold text-blue-400 mb-2">AI Asistent</h3>
+                        <p class="text-slate-300">Započnite razgovor s našim AI asistentom za smjernice i podršku.</p>
+                    </div>
+                    <div class="test-card-cyber" onclick="switchTab('scanners')">
+                        <h3 class="text-xl font-semibold text-purple-400 mb-2">Kognitivni Skeneri</h3>
+                        <p class="text-slate-300">Pokrenite samoprocjenu za tjeskobu, raspoloženje ili navike.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="ai-chat" class="tab-content hidden space-y-6 max-w-3xl mx-auto">
+                <h1 class="text-3xl font-bold text-white text-center">AI Asistent</h1>
+                <div id="chat-window">
+                    <div class="chat-message bot">
+                        Bok! Ja sam Psy-AI, tvoj digitalni asistent. Ovdje sam da ti pružim informacije i alate. Kako ti mogu pomoći danas?
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <input type="text" id="chat-input" class="flex-1 font-tech" placeholder="Upiši 'stres' ili 'pomoć'...">
+                    <button id="chat-send-btn" class="btn-primary">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L6 12Zm0 0h7.5" /></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="scanners" class="tab-content hidden space-y-8">
+                <h1 class="text-3xl font-bold text-white text-center">Kognitivni Skeneri</h1>
+                <div id="test-selection" class="mb-10">
+                    <h2 class="text-2xl font-semibold mb-6 text-center text-slate-300">Odaberite modul za skeniranje</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div data-test="anxiety" class="test-card-cyber">
+                            <h3 class="text-xl font-semibold text-blue-400">Skener Tjeskobe</h3>
+                            <p class="text-slate-300 mt-2">Brza provjera osjećaja nervoze, brige i napetosti.</p>
+                        </div>
+                        <div data-test="depression" class="test-card-cyber">
+                            <h3 class="text-xl font-semibold text-purple-400">Skener Raspoloženja</h3>
+                            <p class="text-slate-300 mt-2">Provjera simptoma povezanih s tugom i gubitkom interesa.</p>
+                        </div>
+                        <div data-test="addiction" class="test-card-cyber">
+                            <h3 class="text-xl font-semibold text-red-400">Skener Navika</h3>
+                            <p class="text-slate-300 mt-2">Pitanja koja pomažu razmisliti o navikama i kontroli.</p>
+                        </div>
+                        <div data-test="selfhelp" class="test-card-cyber">
+                            <h3 class="text-xl font-semibold text-green-400">Self-Help Check-in</h3>
+                            <p class="text-slate-300 mt-2">Opća provjera sna, prehrane, kretanja i socijalnih veza.</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="test-container" class="hidden test-container-cyber max-w-3xl mx-auto">
+                    <h2 id="test-title" class="text-2xl font-semibold mb-6 text-center text-white"></h2>
+                    <div id="question-container" class="mb-8"></div>
+                    <div id="progress-bar-bg" class="w-full rounded-full h-2.5 mb-6">
+                        <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="error-message" class="text-red-400 text-center mb-4 hidden">Molimo odgovorite na pitanje prije nastavka.</div>
+                    <div class="flex justify-between">
+                        <button id="prev-btn" class="btn-secondary">Natrag</button>
+                        <button id="next-btn" class="btn-primary">Dalje</button>
+                        <button id="finish-btn" class="hidden btn-primary bg-green-600 hover:bg-green-700">Završi</button>
+                    </div>
+                </div>
+                <div id="results-container" class="hidden test-container-cyber max-w-3xl mx-auto text-center">
+                    <h2 id="result-title" class="text-3xl font-bold mb-4 text-white">Vaši rezultati</h2>
+                    <div id="result-summary" class="text-xl font-semibold text-blue-400 mb-6"></div>
+                    <div class="border-t border-slate-700 pt-6">
+                        <h3 class="text-lg font-semibold mb-2 text-white">Tumačenje i preporuke:</h3>
+                        <div id="result-interpretation" class="text-left text-slate-300 space-y-3"></div>
+                    </div>
+                    <button id="reset-btn" class="mt-8 btn-primary text-lg">Natrag na sve skenere</button>
+                </div>
+            </div>
+            <div id="tools" class="tab-content hidden space-y-8">
+                <h1 class="text-3xl font-bold text-white text-center">Self-Help Alati</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div id="breath-container" class="test-container-cyber p-6 text-center">
+                        <h3 class="text-xl font-semibold text-white mb-4">Modul za Bio-Regulaciju</h3>
+                        <p class="text-slate-300 mb-6">Pratite krug. Udahnite dok se širi, zadržite, izdahnite dok se smanjuje.</p>
+                        <div class="flex justify-center items-center h-64">
+                            <div id="breath-circle" class="font-tech">
+                                <span class="breath-text">Udahni...</span>
+                            </div>
+                        </div>
+                        <button id="breath-toggle" class="btn-secondary mt-6">Pauza</button>
+                    </div>
+                    <div class="test-container-cyber p-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">Dnevnik Emocija</h3>
+                        <p class="text-slate-300 mb-4">Zabilježite svoje misli. Ovo se ne sprema nigdje.</p>
+                        <textarea id="journal-input" rows="10" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 focus:outline-none focus:border-blue-500 font-tech" placeholder="Kako se osjećaš danas..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div id="library" class="tab-content hidden">
+                <div class="pmc-psybook">
+                  <div class="pmc-wrap">
+                    <div class="pmc-hdr">📚 PsyBook — profesionalna digitalna biblioteka PMC™</div>
+                    <div class="psybook-hero">
+                        <div class="psybook-hero-frame">
+                            <img src="https://primary.jwwb.nl/public/m/x/a/temp-deevdwaelpkiiwmwsnrs/image-high-6jinj9.png?enable-io=true&crop=1.38%3A1&width=532" alt="PsyBook AI ilustracija" loading="lazy">
+                        </div>
+                    </div>
+                    <h2 class="pmc-category-header">Klinička Psihologija i Patologija</h2>
+                    <div class="pmc-grid">
+                      <a href="https://www.pmconsu.com/_downloads/5621bd79acc7d7b0a2a6bdd76985cfb6" target="_blank" class="pmc-card">
+                        <div class="pmc-em">⚖️</div>
+                        <div class="pmc-txt">
+                          <div class="pmc-cap">Moralna normativnost i duševno zdravlje</div>
+                          <div class="pmc-desc">Etički principi i granice profesionalnog djelovanja...</div>
+                        </div>
+                      </a>
+                      <a href="https://www.pmconsu.com/_downloads/bcdda01413836f24d92d2bfccb6f6239" target="_blank" class="pmc-card">
+                        <div class="pmc-em">🛡️</div>
+                        <div class="pmc-txt">
+                          <div class="pmc-cap">Psihologija nasilja i zlostavljanja</div>
+                          <div class="pmc-desc">Struktura nasilnog ponašanja, dinamika moći...</div>
+                        </div>
+                      </a>
+                       <a href="https://www.pmconsu.com/_downloads/34c39395be829d387a49642d71f9dceb" target="_blank" class="pmc-card">
+                        <div class="pmc-em">🌑</div>
+                        <div class="pmc-txt">
+                          <div class="pmc-cap">Tama i kontrola (autorska knjiga)</div>
+                          <div class="pmc-desc">Autorski rad Luke Anić-Antića o borbi između nesvjesnog impulsa i svjesne kontrole.</div>
+                        </div>
+                      </a>
+                       <a href="#" target="_blank" class="pmc-card">
+                        <div class="pmc-em">💔</div>
+                        <div class="pmc-txt">
+                          <div class="pmc-cap">Poremećaji osobnosti: Razumijevanje i suočavanje</div>
+                          <div class="pmc-desc">Dubinski uvid u dijagnostiku i terapiju poremećaja osobnosti.</div>
+                        </div>
+                      </a>
+                    </div>
+                    <h2 class="pmc-category-header">Psihologija Rasta i Razvoja</h2>
+                    <div class="pmc-grid">
+                        <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">🌱</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Snaga pozitivne psihologije</div>
+                                <div class="pmc-desc">Kako razviti otpornost, optimizam i sreću u svakodnevnom životu.</div>
+                            </div>
+                        </a>
+                        <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">🌟</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Osobni razvoj: Vodič za samotransformaciju</div>
+                                <div class="pmc-desc">Strategije za postavljanje ciljeva, motivaciju i prevladavanje prepreka.</div>
+                            </div>
+                        </a>
+                        <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">💡</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Mindfulness i svjesnost: Put do unutarnjeg mira</div>
+                                <div class="pmc-desc">Praktične vježbe i tehnike za život u sadašnjem trenutku.</div>
+                            </div>
+                        </a>
+                    </div>
+                    <h2 class="pmc-category-header">Interpersonalna Psihologija</h2>
+                    <div class="pmc-grid">
+                        <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">🤝</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Umijeće učinkovite komunikacije</div>
+                                <div class="pmc-desc">Tehnike aktivnog slušanja, asertivnosti i rješavanja sukoba.</div>
+                            </div>
+                        </a>
+                        <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">💖</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Građenje zdravih odnosa: Vodič za partnere i obitelj</div>
+                                <div class="pmc-desc">Razumijevanje dinamike odnosa i poboljšanje emocionalne povezanosti.</div>
+                            </div>
+                        </a>
+                         <a href="#" target="_blank" class="pmc-card">
+                            <div class="pmc-em">🎭</div>
+                            <div class="pmc-txt">
+                                <div class="pmc-cap">Socijalna inteligencija: Razumijevanje ljudi</div>
+                                <div class="pmc-desc">Kako prepoznati neverbalne znakove i poboljšati empatiju.</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="pmc-footer">PMC™ • PsyBook — zbirka znanja, bez šuma. 🧠⚖️</div>
+                  </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const tests = {
+            anxiety: {
+                title: "Skener Tjeskobe",
+                questions: [
+                    {
+                        text: "Koliko često ste se osjećali nervozno, tjeskobno ili 'na rubu' u posljednja dva tjedna?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često niste mogli zaustaviti ili kontrolirati svoju brigu?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste se previše brinuli o različitim stvarima?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste imali problema s opuštanjem?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste bili toliko nemirni da vam je bilo teško mirno sjediti?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste postajali lako iznervirani ili razdražljivi?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste osjećali strah kao da bi se nešto strašno moglo dogoditi?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    }
+                ],
+                results: [
+                    { minScore: 0, summary: "Niska razina tjeskobe", interpretation: "<p>Vaši odgovori sugeriraju da vjerojatno doživljavate nisku ili nikakvu razinu tjeskobe. Ovo je sjajno stanje. Nastavite s dobrim navikama brige o sebi.</p>" },
+                    { minScore: 5, summary: "Blaga razina tjeskobe", interpretation: "<p>Čini se da povremeno doživljavate blage simptome tjeskobe. Oni vjerojatno ne ometaju značajno vaš život.</p><p><strong>Preporuke:</strong> Razmislite o uvođenju redovitih tehnika opuštanja, poput dubokog disanja ili kratkih meditacija (mindfulness). Pripazite na unos kofeina i osigurajte dovoljno sna.</p>" },
+                    { minScore: 10, summary: "Umjerena razina tjeskobe", interpretation: "<p>Vaši odgovori ukazuju na umjerenu razinu simptoma tjeskobe. Možda primjećujete da briga i napetost utječu na vašu svakodnevicu, koncentraciju ili san.</p><p><strong>Preporuke:</strong> Vrijedno je aktivno raditi na smanjenju stresa. Redovita tjelovježba, vođenje dnevnika briga i strukturirano vrijeme za opuštanje mogu pomoći. Ako se ovi osjećaji nastave ili pogoršaju, razgovor sa stručnjakom bio bi koristan korak.</p>" },
+                    { minScore: 15, summary: "Visoka razina tjeskobe", interpretation: "<p>Simptomi koje opisujete ukazuju na visoku razinu tjeskobe, koja vjerojatno značajno utječe na kvalitetu vašeg života. Možda se osjećate preplavljeno većinu vremena.</p><p><strong>Preporuke:</strong> Toplo vam preporučujemo da potražite podršku. Razgovor s liječnikom ili stručnjakom za mentalno zdravlje (psihologom ili psihoterapeutom) je ključan korak. Oni vam mogu pomoći razumjeti uzroke i razviti učinkovite strategije za upravljanje tjeskobom. Niste sami u ovome.</p>" }
+                ]
+            },
+            depression: {
+                title: "Skener Raspoloženja",
+                questions: [
+                    {
+                        text: "Koliko često ste osjećali malo interesa ili zadovoljstva u obavljanju stvari u posljednja dva tjedna?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste se osjećali potišteno, depresivno ili beznadno?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste imali problema s usnivanjem, spavanjem ili ste spavali previše?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste se osjećali umorno ili kao da imate malo energije?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste imali slab apetit ili ste se prejedali?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste se osjećali loše zbog sebe - ili da ste neuspjeh ili da ste iznevjerili sebe ili svoju obitelj?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često ste imali problema s koncentracijom na stvari, poput čitanja novina ili gledanja televizije?",
+                        options: [
+                            { text: "Uopće ne", score: 0 },
+                            { text: "Nekoliko dana", score: 1 },
+                            { text: "Više od pola dana", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    }
+                ],
+                results: [
+                    { minScore: 0, summary: "Niska razina simptoma", interpretation: "<p>Vaši odgovori sugeriraju da vjerojatno ne doživljavate značajne simptome depresivnog raspoloženja. Čini se da je vaše raspoloženje stabilno.</p>" },
+                    { minScore: 5, summary: "Blaga razina simptoma", interpretation: "<p>Čini se da povremeno doživljavate blage simptome lošeg raspoloženja. To su uobičajene fluktuacije koje većina ljudi doživljava.</p><p><strong>Preporuke:</strong> Pripazite na osnove: redovit san, uravnotežena prehrana i tjelovježba. Povezivanje s prijateljima ili bavljenje hobijem koji volite može pomoći.</p>" },
+                    { minScore: 10, summary: "Umjerena razina simptoma", interpretation: "<p>Vaši odgovori ukazuju na prisutnost umjerenih simptoma depresivnog raspoloženja. Možda primjećujete jasan pad energije, motivacije i zadovoljstva.</p><p><strong>Preporuke:</strong> Važno je obratiti pažnju na ove osjećaje. Pokušajte uvesti male, pozitivne rutine u svoj dan (npr. kratka šetnja ujutro). Razgovor s bliskom osobom od povjerenja može olakšati teret. Ako se ovi osjećaji nastave, razmislite o razgovoru sa stručnjakom.</p>" },
+                    { minScore: 15, summary: "Visoka razina simptoma", interpretation: "<p>Simptomi koje opisujete ukazuju na visoku razinu simptoma koji su u skladu s depresivnim poremećajem. Vjerojatno se osjećate iscrpljeno, beznadno i imate poteškoća s funkcioniranjem.</p><p><strong>Preporuke:</strong> Molimo vas da ove rezultate shvatite ozbiljno. Ključno je potražiti stručnu pomoć. Obraćanje vašem liječniku opće prakse ili stručnjaku za mentalno zdravlje je prvi i najvažniji korak. Postoji učinkovita pomoć i niste sami u ovome.</p>" }
+                ]
+            },
+            addiction: {
+                title: "Skener Navika",
+                questions: [
+                    {
+                        text: "Jeste li ikada osjetili da biste trebali smanjiti korištenje određene supstance (npr. alkohol, cigarete, lijekovi) ili određeno ponašanje (npr. kockanje, korištenje interneta)?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Da, ponekad razmišljam o tome", score: 1 },
+                            { text: "Da, često osjećam da bih trebao/la", score: 2 }
+                        ]
+                    },
+                    {
+                        text: "Jesu li vas ljudi (obitelj, prijatelji) kritizirali zbog vaše navike ili ponašanja?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Da, jednom ili dvaput", score: 1 },
+                            { text: "Da, često", score: 2 }
+                        ]
+                    },
+                    {
+                        text: "Jeste li se ikada osjećali loše ili krivi zbog svoje navike ili ponašanja?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Da, ponekad", score: 1 },
+                            { text: "Da, često", score: 2 }
+                        ]
+                    },
+                    {
+                        text: "Jeste li ikada trebali tu supstancu ili ponašanje ujutro da biste 'pokrenuli' dan ili smirili živce?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Da, ponekad", score: 1 },
+                            { text: "Da, često", score: 2 }
+                        ]
+                    },
+                    {
+                        text: "Jeste li primijetili da trebate sve više supstance/ponašanja da biste postigli isti učinak?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Nisam siguran/na", score: 1 },
+                            { text: "Da, primijetio/la sam", score: 2 }
+                        ]
+                    },
+                    {
+                        text: "Je li vaša navika ikada uzrokovala probleme na poslu, u školi ili u odnosima?",
+                        options: [
+                            { text: "Ne", score: 0 },
+                            { text: "Da, manje probleme", score: 1 },
+                            { text: "Da, značajne probleme", score: 2 }
+                        ]
+                    }
+                ],
+                results: [
+                    { minScore: 0, summary: "Nizak rizik", interpretation: "<p>Vaši odgovori ne ukazuju na postojanje problema s ovisnošću. Čini se da imate zdravu kontrolu nad svojim navikama.</p>" },
+                    { minScore: 2, summary: "Potreban oprez", interpretation: "<p>Vaši odgovori sugeriraju da postoje neki znakovi upozorenja. Možda povremeno gubite kontrolu ili osjećate negativne posljedice zbog određene navike.</p><p><strong>Preporuke:</strong> Dobro je vrijeme da preispitate tu naviku. Pokušajte voditi dnevnik (koliko često, zašto) kako biste bolje razumjeli okidače. Razmislite o postavljanju jasnih granica za sebe.</p>" },
+                    { minScore: 5, summary: "Umjeren do visok rizik", interpretation: "<p>Vaši odgovori ukazuju na postojanje obrazaca koji su snažno povezani s problemima ovisnosti. Vjerojatno osjećate krivnju, kritiku drugih i poteškoće u smanjenju navike.</p><p><strong>Preporuke:</strong> Vrijeme je da potražite podršku. Razgovor s liječnikom ili terapeutom specijaliziranim za ovisnosti može vam pružiti alate i podršku potrebnu za promjenu. Postoje mnogi resursi i grupe za podršku.</p>" },
+                    { minScore: 8, summary: "Visok rizik", interpretation: "<p>Vaši odgovori snažno sugeriraju postojanje ovisnosti koja vjerojatno negativno utječe na više područja vašeg života (zdravlje, odnosi, posao).</p><p><strong>Preporuke:</strong> Molimo vas da potražite stručnu pomoć što je prije moguće. Ovisnost je bolest koja se može liječiti. Razgovarajte s liječnikom ili se obratite centru za liječenje ovisnosti. Prvi korak je najteži, ali je i najvažniji.</p>" }
+                ]
+            },
+            selfhelp: {
+                title: "Self-Help Check-in",
+                questions: [
+                    {
+                        text: "Kako biste ocijenili kvalitetu svog sna u proteklom tjednu? (Spavate li dovoljno i budite li se odmorni?)",
+                        options: [
+                            { text: "Vrlo loša", score: 0 },
+                            { text: "Loša", score: 1 },
+                            { text: "U redu", score: 2 },
+                            { text: "Dobra", score: 3 },
+                            { text: "Vrlo dobra", score: 4 }
+                        ]
+                    },
+                    {
+                        text: "Koliko redovito se bavite nekom tjelesnom aktivnošću (šetnja, vježbanje, sport)?",
+                        options: [
+                            { text: "Gotovo nikad", score: 0 },
+                            { text: "Jednom tjedno", score: 1 },
+                            { text: "Nekoliko puta tjedno", score: 2 },
+                            { text: "Gotovo svaki dan", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Kako biste opisali svoju prehranu? (Koliko je uravnotežena i sastoji li se od cjelovitih namirnica?)",
+                        options: [
+                            { text: "Vrlo neuravnotežena (brza hrana, slatkiši)", score: 0 },
+                            { text: "Uglavnom neuravnotežena", score: 1 },
+                            { text: "Pola-pola", score: 2 },
+                            { text: "Uglavnom uravnotežena", score: 3 },
+                            { text: "Vrlo uravnotežena i zdrava", score: 4 }
+                        ]
+                    },
+                    {
+                        text: "Koliko često uzimate vrijeme samo za sebe, za opuštanje ili hobi koji volite (bez osjećaja krivnje)?",
+                        options: [
+                            { text: "Gotovo nikad", score: 0 },
+                            { text: "Rijetko", score: 1 },
+                            { text: "Ponekad", score: 2 },
+                            { text: "Često", score: 3 }
+                        ]
+                    },
+                    {
+                        text: "Koliko se osjećate povezano s drugim ljudima (obitelj, prijatelji, kolege)?",
+                        options: [
+                            { text: "Vrlo izolirano", score: 0 },
+                            { text: "Uglavnom izolirano", score: 1 },
+                            { text: "Neutralno", score: 2 },
+                            { text: "Prilično povezano", score: 3 },
+                            { text: "Vrlo povezano", score: 4 }
+                        ]
+                    }
+                ],
+                results: [
+                    { minScore: 0, summary: "Potrebna značajna briga o sebi", interpretation: "<p>Vaši odgovori ukazuju na to da su mnogi temeljni stupovi" }
+                ]
+            }
+        };
+    </script>
+</body>
+</html>
